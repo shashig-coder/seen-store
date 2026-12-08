@@ -2503,14 +2503,11 @@
           return;
         }
 
-        const buy = e.target.closest(".js-buy-now");
-        if (buy) {
-          const id = buy.getAttribute("data-id");
-          if (!state.cart[id]) updateQuantity(id, 1);
-          renderCartSheet();
-          openSheet("cartSheet");
-          return;
-        }
+       const buy = e.target.closest(".js-buy-now");
+if (buy) {
+  window.location.href = "https://imjo.in/WSecVn";
+  return;
+}
 
         const inc = e.target.closest(".js-inc");
         if (inc) {
