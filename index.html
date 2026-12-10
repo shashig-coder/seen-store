@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       1. STRICT CSS RESET (Zero Browser Default Buttons, Blue Links, or Borders)
+       1. STRICT CSS RESET
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -153,7 +153,6 @@
       --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.9);
     }
 
-    /* Micro-interactions & Glossy Shimmer */
     .pressable {
       transition: transform 150ms var(--ease), opacity 150ms ease, background-color 180ms ease, border-color 180ms ease;
     }
@@ -191,7 +190,7 @@
     }
 
     /* ==========================================================================
-       3. STICKY HEADER (3-Column Grid: Left Icons | Centered SEEN | Right Icons)
+       3. STICKY HEADER
        ========================================================================== */
     .site-header {
       position: sticky;
@@ -215,9 +214,7 @@
     }
 
     @media (min-width: 768px) {
-      .header-inner {
-        padding: 0 24px;
-      }
+      .header-inner { padding: 0 24px; }
     }
 
     .header-left {
@@ -257,13 +254,8 @@
       transition: background-color 160ms ease, transform 140ms var(--ease);
     }
 
-    .icon-btn:hover {
-      background-color: var(--surface);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.92);
-    }
+    .icon-btn:hover { background-color: var(--surface); }
+    .icon-btn:active { transform: scale(0.92); }
 
     .cart-badge {
       position: absolute;
@@ -302,9 +294,7 @@
     }
 
     @media (min-width: 860px) {
-      .main-wrap {
-        padding: 36px 24px 120px;
-      }
+      .main-wrap { padding: 36px 24px 120px; }
     }
 
     .section-header-row {
@@ -342,21 +332,93 @@
     }
 
     /* ==========================================================================
-       5. HERO / FLAGSHIP SINGLE-PRODUCT SPOTLIGHT
+       5. DUAL EDITION SECTIONS (PC PRO + ANDROID)
        ========================================================================== */
+    .editions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .edition-section {
+      border-radius: 26px;
+      padding: 20px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 860px) {
+      .edition-section {
+        padding: 32px;
+      }
+    }
+
+    /* Slightly elevated & sharper styling for PC Pro Edition */
+    .edition-section.is-featured {
+      border: 1.5px solid var(--border-ink);
+      background: var(--surface-gloss);
+      box-shadow: var(--surface-inset), var(--shadow-md);
+      position: relative;
+    }
+
+    .edition-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .platform-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .pro-badge {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--btn-gloss);
+      color: var(--btn-ink);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: var(--btn-inset);
+    }
+
+    .std-badge {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
     .flagship-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
       align-items: start;
-      margin-bottom: 60px;
     }
 
     @media (min-width: 860px) {
       .flagship-grid {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-        gap: 48px;
-        margin-bottom: 76px;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+        gap: 40px;
       }
     }
 
@@ -364,10 +426,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 22px;
+      border-radius: 20px;
       background-color: var(--canvas-bg);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -403,27 +465,25 @@
     }
 
     .flagship-title {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
       text-transform: uppercase;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     @media (min-width: 860px) {
-      .flagship-title {
-        font-size: 32px;
-      }
+      .flagship-title { font-size: 30px; }
     }
 
     .flagship-desc {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--ink-secondary);
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 14px;
-      max-width: 46ch;
+      max-width: 48ch;
     }
 
     .rating-bar {
@@ -432,7 +492,7 @@
       gap: 6px;
       font-size: 13px;
       color: var(--ink-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .stars-group {
@@ -451,7 +511,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .price-now {
@@ -483,12 +543,12 @@
       color: var(--ink);
     }
 
-    /* Action Row: Outlined + ADD / Stepper + Glossy BUY NOW */
+    /* Action Row */
     .cta-row {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
+      grid-template-columns: 1fr 1.45fr;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .action-slot {
@@ -574,11 +634,11 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding: 16px 12px;
+      padding: 14px 10px;
       border-radius: var(--r-md);
       background-color: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .trust-cell {
@@ -592,27 +652,20 @@
       color: var(--ink-secondary);
     }
 
-    .trust-cell svg {
-      color: var(--ink);
-    }
+    .trust-cell svg { color: var(--ink); }
 
-    /* Refined Hairline Accordion (NO Boxy Borders, NO Grey Button Backgrounds) */
-    .accordion {
-      border-top: 1px solid var(--border);
-    }
-
-    .accordion-item {
-      border-bottom: 1px solid var(--border);
-    }
+    /* Refined Hairline Accordion */
+    .accordion { border-top: 1px solid var(--border); }
+    .accordion-item { border-bottom: 1px solid var(--border); }
 
     .accordion-trigger {
       width: 100%;
-      padding: 16px 2px;
+      padding: 14px 2px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       text-align: left;
@@ -635,8 +688,8 @@
     }
 
     .accordion-body {
-      padding: 0 2px 18px;
-      font-size: 14px;
+      padding: 0 2px 16px;
+      font-size: 13px;
       color: var(--ink-secondary);
       line-height: 1.6;
     }
@@ -660,81 +713,7 @@
     }
 
     /* ==========================================================================
-       6. AUTO-SCALABLE MULTI-PRODUCT GRID (2-Col Mobile / 4-Col Desktop)
-       ========================================================================== */
-    .multi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 14px;
-      margin-bottom: 60px;
-    }
-
-    @media (min-width: 768px) {
-      .multi-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px 18px;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .multi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 28px 20px;
-      }
-    }
-
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .product-card .product-frame {
-      border-radius: var(--r-lg);
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      line-height: 1.35;
-      color: var(--ink);
-      margin-bottom: 4px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.7em;
-    }
-
-    .card-rating {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin-bottom: 6px;
-    }
-
-    .card-price {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .card-action {
-      height: 40px;
-    }
-
-    .card-action .qty-stepper {
-      grid-template-columns: 36px 1fr 36px;
-    }
-
-    /* ==========================================================================
-       7. UPCOMING DROPS SECTION
+       6. UPCOMING DROPS SECTION
        ========================================================================== */
     .upcoming-section {
       padding-top: 32px;
@@ -754,10 +733,7 @@
       }
     }
 
-    .drop-card {
-      display: flex;
-      flex-direction: column;
-    }
+    .drop-card { display: flex; flex-direction: column; }
 
     .drop-canvas {
       aspect-ratio: 1 / 1;
@@ -817,7 +793,7 @@
     }
 
     /* ==========================================================================
-       8. MINIMAL LUXURY FOOTER (Plain Subtle Text Links, NO Button Boxes)
+       7. FOOTER
        ========================================================================== */
     .site-footer {
       border-top: 1px solid var(--border);
@@ -849,17 +825,11 @@
       transition: color 160ms ease;
     }
 
-    .footer-link:hover {
-      color: var(--ink);
-    }
-
-    .footer-copy {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
+    .footer-link:hover { color: var(--ink); }
+    .footer-copy { font-size: 12px; color: var(--ink-muted); }
 
     /* ==========================================================================
-       9. FLOATING CART BAR (Zomato / Swiggy Style)
+       8. FLOATING CART BAR
        ========================================================================== */
     .floating-cart {
       position: fixed;
@@ -909,7 +879,7 @@
     }
 
     /* ==========================================================================
-       10. OVERLAYS: BACKDROP, DRAWER & BOTTOM SHEETS
+       9. OVERLAYS: BACKDROP, DRAWER & BOTTOM SHEETS
        ========================================================================== */
     .backdrop {
       position: fixed;
@@ -923,10 +893,7 @@
       transition: opacity 260ms var(--ease);
     }
 
-    .backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .backdrop.is-open { opacity: 1; pointer-events: auto; }
 
     .drawer {
       position: fixed;
@@ -944,10 +911,7 @@
       pointer-events: none;
     }
 
-    .drawer.is-open {
-      transform: translateX(0);
-      pointer-events: auto;
-    }
+    .drawer.is-open { transform: translateX(0); pointer-events: auto; }
 
     .drawer-list {
       padding: 14px;
@@ -969,15 +933,8 @@
       text-align: left;
     }
 
-    .drawer-item:hover {
-      background-color: var(--surface);
-    }
-
-    .drawer-sep {
-      height: 1px;
-      background-color: var(--border);
-      margin: 8px 0;
-    }
+    .drawer-item:hover { background-color: var(--surface); }
+    .drawer-sep { height: 1px; background-color: var(--border); margin: 8px 0; }
 
     .theme-pill {
       display: inline-flex;
@@ -1012,10 +969,7 @@
       pointer-events: none;
     }
 
-    .sheet.is-open {
-      transform: translateY(0);
-      pointer-events: auto;
-    }
+    .sheet.is-open { transform: translateY(0); pointer-events: auto; }
 
     @media (min-width: 768px) {
       .sheet {
@@ -1046,9 +1000,7 @@
       margin: 10px auto 2px;
     }
 
-    @media (min-width: 768px) {
-      .sheet-handle { display: none; }
-    }
+    @media (min-width: 768px) { .sheet-handle { display: none; } }
 
     .sheet-head {
       padding: 14px 20px;
@@ -1058,11 +1010,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .sheet-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .sheet-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 
     .sheet-body {
       padding: 18px 20px 26px;
@@ -1071,11 +1019,9 @@
     }
 
     /* ==========================================================================
-       11. FORMS, CHECKOUT SUMMARY, UPI PILLS & SLIDE-TO-PAY
+       10. FORMS, CART ROWS & POLICY
        ========================================================================== */
-    .form-group {
-      margin-bottom: 16px;
-    }
+    .form-group { margin-bottom: 16px; }
 
     .form-label {
       display: block;
@@ -1094,7 +1040,6 @@
       border: 1px solid var(--border-strong);
       font-size: 14px;
       color: var(--ink);
-      transition: border-color 160ms ease, background-color 160ms ease;
     }
 
     .text-input:focus {
@@ -1115,23 +1060,20 @@
       margin-bottom: 14px;
     }
 
-    .inline-error.is-visible {
-      display: block;
-    }
+    .inline-error.is-visible { display: block; }
 
-    /* Compact Cart Item Rows */
     .cart-items-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .cart-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 12px;
       border-radius: var(--r-md);
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -1153,16 +1095,9 @@
       color: var(--ink-muted);
     }
 
-    .cart-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .cart-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    .cart-row-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .cart-row-info { flex: 1; min-width: 0; }
 
     .cart-row-name {
       font-size: 12px;
@@ -1204,7 +1139,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Reference-Matched Rounded Summary Card */
     .summary-card {
       padding: 16px 18px;
       border-radius: var(--r-md);
@@ -1234,172 +1168,11 @@
       white-space: nowrap;
     }
 
-    /* 4-Column UPI App Selector */
-    .upi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .upi-pill {
-      height: 44px;
-      padding: 0 4px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface-gloss);
-      box-shadow: var(--surface-inset);
-      color: var(--ink-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-    }
-
-    .upi-pill.is-selected {
-      border-color: var(--border-ink);
-      background: var(--bg);
-      color: var(--ink);
-      font-weight: 800;
-      box-shadow: var(--surface-inset), 0 0 0 1px var(--border-ink);
-    }
-
-    /* Interactive Slide or Tap to Pay Pill */
-    .slide-track {
-      position: relative;
-      width: 100%;
-      height: 58px;
-      border-radius: var(--r-pill);
-      background: var(--btn-gloss);
-      color: var(--btn-ink);
-      box-shadow: var(--btn-inset), var(--shadow-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px;
-      user-select: none;
-      touch-action: none;
-      cursor: pointer;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .slide-track.is-processing {
-      pointer-events: none;
-      opacity: 0.85;
-    }
-
-    .slide-knob {
-      position: absolute;
-      left: 5px;
-      top: 5px;
-      width: 48px;
-      height: 48px;
-      border-radius: var(--r-pill);
-      background-color: var(--btn-ink);
-      color: var(--btn-bg);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-      will-change: transform;
-    }
-
-    .slide-knob.is-snapping {
-      transition: transform 260ms var(--ease);
-    }
-
-    .slide-label {
-      position: relative;
-      z-index: 1;
-      font-size: 15px;
-      font-weight: 700;
-      padding-left: 34px;
-      pointer-events: none;
-      transition: opacity 120ms linear;
-    }
-
     .checkout-subtext {
       text-align: center;
       font-size: 12px;
       color: var(--ink-secondary);
       margin-top: 12px;
-    }
-
-    /* Success & Download Screen */
-    .success-box {
-      text-align: center;
-      padding: 6px 0 18px;
-    }
-
-    .success-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--r-pill);
-      background: var(--btn-gloss);
-      color: var(--btn-ink);
-      box-shadow: var(--btn-inset), var(--shadow-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      animation: popIn 280ms var(--ease);
-    }
-
-    .success-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .success-desc {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-
-    .order-pill {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 5px 12px;
-      border-radius: var(--r-pill);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
-    .dl-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .dl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--r-md);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .dl-name {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .dl-meta {
-      font-size: 11px;
-      color: var(--ink-secondary);
-      margin-top: 2px;
     }
 
     .btn-dl-sm {
@@ -1413,20 +1186,6 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-    }
-
-    .btn-ghost-full {
-      width: 100%;
-      height: 46px;
-      border-radius: var(--r-md);
-      border: 1px solid var(--border-strong);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .search-row {
@@ -1447,11 +1206,8 @@
       margin-bottom: 12px;
     }
 
-    .policy-text p:last-child {
-      margin-bottom: 0;
-    }
+    .policy-text p:last-child { margin-bottom: 0; }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -1471,10 +1227,7 @@
       white-space: nowrap;
     }
 
-    .toast.is-visible {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
+    .toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
   </style>
 </head>
 <body>
@@ -1520,7 +1273,7 @@
       <div class="section-header-row">
         <span id="liveEyebrow" class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span id="liveEyebrowText">FEATURED DROP · NOW AVAILABLE</span>
+          <span id="liveEyebrowText">NOW AVAILABLE · PC & ANDROID EDITIONS</span>
         </span>
       </div>
       <div id="liveCatalogContainer"></div>
@@ -1552,7 +1305,7 @@
   <button id="floatingCart" class="floating-cart gloss-shimmer pressable" type="button" aria-label="View cart">
     <span id="floatingCartMeta" class="floating-cart-meta">0 items · ₹0</span>
     <span class="floating-cart-cta">
-      View Cart
+      Checkout
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
@@ -1578,7 +1331,6 @@
     </div>
     <div class="drawer-list">
       <button type="button" class="drawer-item pressable" data-close-all>Store</button>
-      <button id="btnDrawerOrders" type="button" class="drawer-item pressable">My Orders</button>
       <button type="button" class="drawer-item pressable" data-policy="support">Support</button>
       <div class="drawer-sep"></div>
       <button id="btnDrawerTheme" type="button" class="drawer-item pressable">
@@ -1602,17 +1354,17 @@
     </div>
     <div class="sheet-body">
       <div class="form-group">
-        <input id="searchInput" class="text-input" type="search" placeholder="Search editions or upcoming drops..." autocomplete="off" />
+        <input id="searchInput" class="text-input" type="search" placeholder="Search PC, Android, or upcoming drops..." autocomplete="off" />
       </div>
       <div id="searchResults"></div>
     </div>
   </section>
 
-  <!-- CHECKOUT / CART BOTTOM SHEET -->
+  <!-- CART / SECURE CHECKOUT SHEET -->
   <section id="cartSheet" class="sheet" aria-label="Quick Checkout" aria-hidden="true">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <h2 id="cartSheetTitle" class="sheet-title">Instant Checkout</h2>
+      <h2 id="cartSheetTitle" class="sheet-title">Your Cart</h2>
       <button type="button" class="icon-btn" data-close-all aria-label="Close checkout">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1646,32 +1398,6 @@
     </div>
   </section>
 
-  <!-- MY ORDERS LOOKUP SHEET -->
-  <section id="ordersSheet" class="sheet" aria-label="My Orders" aria-hidden="true">
-    <div class="sheet-handle"></div>
-    <div class="sheet-head">
-      <h2 class="sheet-title">My Orders</h2>
-      <button type="button" class="icon-btn" data-close-all aria-label="Close">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="sheet-body">
-      <p style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 16px;">
-        Enter the email used at checkout to re-download your digital editions.
-      </p>
-      <div class="form-group">
-        <label class="form-label" for="lookupEmail">Email address</label>
-        <input id="lookupEmail" class="text-input" type="email" placeholder="you@example.com" />
-      </div>
-      <div id="lookupError" class="inline-error"></div>
-      <button id="btnLookupOrders" type="button" class="btn-solid-gloss gloss-shimmer pressable">Find My Downloads</button>
-      <div id="lookupResults" style="margin-top: 18px;"></div>
-    </div>
-  </section>
-
   <!-- POLICY INFO SHEET -->
   <section id="policySheet" class="sheet" aria-label="Store Policy" aria-hidden="true">
     <div class="sheet-handle"></div>
@@ -1688,52 +1414,56 @@
   </section>
 
   <script>
-    /**
-     * =========================================================================
-     * SCALABLE PRODUCTS JSON CATALOG
-     * - Set `image: "https://..."` to display your product artwork.
-     * - Change any item's `status` from "coming_soon" to "live" to launch it;
-     *   the storefront automatically switches to a 2-col / 4-col product grid.
-     * =========================================================================
-     */
     const PRODUCTS_DATA = [
       {
-        id: "seen-01",
+        id: "seen-pc",
         status: "live",
-        edition: "EDITION 01",
-        name: "EDITION 01 — 4K CC PACK",
-        deliverables: "All 6 chapters + Pocket Deck + 9:16 PDF",
-        subtitle: "Studio-grade digital pack built for creators who ship fast.",
-        price: 147,
+        featured: true,
+        platform: "PC / DESKTOP EDITION",
+        badgeText: "PRO · BESTSELLER",
+        edition: "PC EDITION",
+        name: "4K HIGH QUALITY CC [PC]",
+        deliverables: "Studio .ffx Presets + 4K Sharpness + Setup Guide",
+        subtitle: "Flagship desktop color correction pack engineered for ultra-crisp 4K Reels, Shorts, and pro edits.",
+        price: 123,
         mrp: 299,
         rating: 4.9,
         reviews: 128,
         image: "assets/edition-01.jpg",
-        fileName: "SEEN-Edition-01-4K_CC-Pack.zip",
-        fileSize: "48 MB · ZIP + PDF",
+        buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc--pc-",
         whatsIncluded: [
-          "All 6 core chapters in high-resolution format",
-          "Mobile-first Pocket Deck & 9:16 reference PDF",
-          "Commercial usage license for personal & client work",
-          "Lifetime access with free Edition 01 updates"
+          "High-precision 4K Color Correction (.ffx) preset files",
+          "Studio sharpness, glow & contrast balance tuned for Reels/Shorts",
+          "One-click drag & drop setup for After Effects",
+          "Instant download + lifetime access to PC Edition updates"
         ],
-        deliveryInfo: "Unlocks immediately in your browser after UPI payment. A backup download link is also emailed to you.",
-        compatibility: "Works seamlessly across iOS, Android, macOS, and Windows with standard PDF and ZIP readers."
+        deliveryInfo: "Complete your UPI payment on SuperProfile and your files unlock immediately with an automatic email backup.",
+        compatibility: "Designed for Windows & macOS desktop workflows (Adobe After Effects)."
       },
       {
-        id: "seen-02",
-        status: "coming_soon",
-        edition: "DROP 02",
-        name: "DROP 02",
-        deliverables: "Upcoming Studio Edition",
-        subtitle: "Coming Soon",
-        price: 199,
-        mrp: 399,
-        rating: 5.0,
-        reviews: 0,
-        image: "",
-        fileName: "SEEN-Drop-02.zip",
-        fileSize: "TBA"
+        id: "seen-android",
+        status: "live",
+        featured: false,
+        platform: "ANDROID / MOBILE EDITION",
+        badgeText: "MOBILE READY",
+        edition: "ANDROID EDITION",
+        name: "4K HIGH QUALITY CC [ANDROID]",
+        deliverables: "Mobile 4K CC Presets + Quick Import Guide",
+        subtitle: "Clean, high-clarity 4K color grading built specifically for fast mobile editing on Android.",
+        price: 72,
+        mrp: 199,
+        rating: 4.8,
+        reviews: 94,
+        image: "assets/edition-01.jpg",
+        buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc---android-",
+        whatsIncluded: [
+          "Ready-to-use 4K High Quality CC presets for Android",
+          "Balanced skin tones, deep blacks & crisp 4K clarity",
+          "Fast import workflow with zero lag on mobile devices",
+          "Instant download + lifetime access"
+        ],
+        deliveryInfo: "Unlocks instantly right after UPI payment via SuperProfile, plus a backup link sent to your email.",
+        compatibility: "Works smoothly on Android mobile editing apps."
       },
       {
         id: "seen-03",
@@ -1746,9 +1476,7 @@
         mrp: 499,
         rating: 5.0,
         reviews: 0,
-        image: "",
-        fileName: "SEEN-Drop-03.zip",
-        fileSize: "TBA"
+        image: ""
       },
       {
         id: "seen-04",
@@ -1761,9 +1489,7 @@
         mrp: 599,
         rating: 5.0,
         reviews: 0,
-        image: "",
-        fileName: "SEEN-Drop-04.zip",
-        fileSize: "TBA"
+        image: ""
       }
     ];
 
@@ -1778,7 +1504,7 @@
       support: {
         title: "Support",
         paragraphs: [
-          "Need help with a download or order? Reach out to anyypoint@gmail.com with your Order ID and checkout email.",
+          "Need help with a download or order? Reach out to anyypoint@gmail.com with your payment receipt and email.",
           "We typically respond within 12 hours."
         ]
       },
@@ -1798,38 +1524,32 @@
       }
     };
 
-    /* Uniform 1.75px Stroke Inline SVGs */
     const SVG = {
       star: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`,
       plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
       minus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
       check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
-      checkLg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
       chevronDown: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>`,
-      chevronRight: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
       zap: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
       infinity: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path></svg>`,
       shield: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
       lock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
       bell: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
-      download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+      monitor: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+      smartphone: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>`,
+      arrowUpRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>`,
       sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>`,
       moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
     };
 
-    /* App State */
     const state = {
       cart: {},
-      selectedUpi: "GPay",
-      email: "",
       activeDrop: null,
       theme: "light",
       toastTimer: null
     };
 
     const $ = (id) => document.getElementById(id);
-
-    /* Utilities */
     const money = (n) => `₹${n}`;
 
     function showToast(msg) {
@@ -1856,50 +1576,6 @@
       return { count, total, items };
     }
 
-    function saveOrder(order) {
-      try {
-        const list = JSON.parse(localStorage.getItem("seen_orders") || "[]");
-        list.unshift(order);
-        localStorage.setItem("seen_orders", JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    function getOrders(email) {
-      try {
-        const list = JSON.parse(localStorage.getItem("seen_orders") || "[]");
-        return list.filter((o) => o.email.toLowerCase() === email.toLowerCase());
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function triggerDownload(product, orderId) {
-      try {
-        const content = [
-          "SEEN — INSTANT DIGITAL EDITION",
-          "===============================",
-          `Order ID: ${orderId}`,
-          `Edition:  ${product.name}`,
-          `Package:  ${product.deliverables || product.fileName}`,
-          "",
-          "Thank you for your purchase. Replace this simulated receipt with your hosted file URL."
-        ].join("\n");
-        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = (product.fileName || `${product.id}.txt`).replace(/\.zip$/i, ".txt");
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Download started");
-      } catch (e) {
-        showToast("Download failed");
-      }
-    }
-
-    /* Theme Toggle */
     function applyTheme(theme) {
       state.theme = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", state.theme);
@@ -1908,7 +1584,6 @@
       $("drawerThemePill").innerHTML = state.theme === "dark" ? `Dark` : `Light`;
     }
 
-    /* Render Action Control (+ ADD or - 1 + Stepper) */
     function renderActionControl(product) {
       const qty = state.cart[product.id] || 0;
       if (qty > 0) {
@@ -1927,126 +1602,106 @@
       `;
     }
 
-    /* Render Live Catalog (Flagship Spotlight if 1 live, Multi-Grid if 2+ live) */
+    /* Render 2 Dedicated Sections: PC Edition (Featured/Pro) & Android Edition */
     function renderLiveCatalog() {
       const live = PRODUCTS_DATA.filter((p) => p.status === "live");
 
-      if (live.length === 1) {
-        $("liveEyebrowText").textContent = "FEATURED DROP · NOW AVAILABLE";
-        const p = live[0];
-        const discount = p.mrp ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-        const imgHtml = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />` : "";
-        const includedHtml = (p.whatsIncluded || [])
-          .map((line) => `<li>${SVG.check}<span>${line}</span></li>`)
-          .join("");
+      $("liveCatalogContainer").innerHTML = `
+        <div class="editions-stack">
+          ${live.map((p) => {
+            const discount = p.mrp ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+            const imgHtml = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />` : "";
+            const includedHtml = (p.whatsIncluded || [])
+              .map((line) => `<li>${SVG.check}<span>${line}</span></li>`)
+              .join("");
+            const platformIcon = p.id === "seen-pc" ? SVG.monitor : SVG.smartphone;
 
-        $("liveCatalogContainer").innerHTML = `
-          <article class="flagship-grid">
-            <div class="product-frame">
-              ${imgHtml}
-              <span class="corner-tag">${p.edition}</span>
-            </div>
-
-            <div class="flagship-info">
-              <h1 class="flagship-title">${p.name}</h1>
-              <p class="flagship-desc">${p.subtitle}</p>
-
-              <div class="rating-bar" aria-label="Rated ${p.rating} out of 5 from ${p.reviews} verified downloads">
-                <span class="stars-group">${SVG.star}${SVG.star}${SVG.star}${SVG.star}${SVG.star}</span>
-                <span class="rating-score">${p.rating.toFixed(1)}</span>
-                <span>· ${p.reviews} verified downloads</span>
-              </div>
-
-              <div class="price-block">
-                <span class="price-now">${money(p.price)}</span>
-                ${p.mrp ? `<span class="price-mrp">${money(p.mrp)}</span>` : ""}
-                ${discount > 0 ? `<span class="discount-pill">${discount}% OFF</span>` : ""}
-              </div>
-
-              <div class="cta-row">
-                <div class="action-slot" data-slot="${p.id}">
-                  ${renderActionControl(p)}
+            return `
+              <section class="edition-section ${p.featured ? "is-featured" : ""}">
+                <div class="edition-top-bar">
+                  <span class="platform-pill">${platformIcon} ${p.platform}</span>
+                  <span class="${p.featured ? "pro-badge" : "std-badge"}">${p.badgeText}</span>
                 </div>
-                <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${p.id}">
-                  BUY NOW
-                </button>
-              </div>
 
-              <div class="trust-strip">
-                <div class="trust-cell">${SVG.zap}<span>Instant Delivery</span></div>
-                <div class="trust-cell">${SVG.infinity}<span>Lifetime Access</span></div>
-                <div class="trust-cell">${SVG.shield}<span>100% Secure UPI</span></div>
-              </div>
-
-              <div class="accordion">
-                <div class="accordion-item is-open">
-                  <button type="button" class="accordion-trigger js-acc" aria-expanded="true">
-                    <span>What's Included</span>
-                    ${SVG.chevronDown}
-                  </button>
-                  <div class="accordion-panel" style="max-height: 260px;">
-                    <div class="accordion-body">
-                      <ul class="accordion-bullets">${includedHtml}</ul>
-                    </div>
+                <article class="flagship-grid">
+                  <div class="product-frame">
+                    ${imgHtml}
+                    <span class="corner-tag">${p.edition}</span>
                   </div>
-                </div>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger js-acc" aria-expanded="false">
-                    <span>How Delivery Works</span>
-                    ${SVG.chevronDown}
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-body">${p.deliveryInfo}</div>
-                  </div>
-                </div>
+                  <div class="flagship-info">
+                    <h2 class="flagship-title">${p.name}</h2>
+                    <p class="flagship-desc">${p.subtitle}</p>
 
-                <div class="accordion-item">
-                  <button type="button" class="accordion-trigger js-acc" aria-expanded="false">
-                    <span>Compatibility</span>
-                    ${SVG.chevronDown}
-                  </button>
-                  <div class="accordion-panel">
-                    <div class="accordion-body">${p.compatibility}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      } else {
-        $("liveEyebrowText").textContent = "NOW AVAILABLE";
-        $("liveCatalogContainer").innerHTML = `
-          <div class="multi-grid">
-            ${live
-              .map((p) => {
-                const imgHtml = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />` : "";
-                return `
-                  <article class="product-card">
-                    <div class="product-frame">
-                      ${imgHtml}
-                      <span class="corner-tag">${p.edition}</span>
-                    </div>
-                    <h2 class="card-title">${p.name}</h2>
-                    <div class="card-rating">
-                      <span class="stars-group">${SVG.star}</span>
+                    <div class="rating-bar" aria-label="Rated ${p.rating} out of 5 from ${p.reviews} verified downloads">
+                      <span class="stars-group">${SVG.star}${SVG.star}${SVG.star}${SVG.star}${SVG.star}</span>
                       <span class="rating-score">${p.rating.toFixed(1)}</span>
-                      <span>(${p.reviews})</span>
+                      <span>· ${p.reviews} verified downloads</span>
                     </div>
-                    <div class="card-price">${money(p.price)}</div>
-                    <div class="card-action" data-slot="${p.id}">
-                      ${renderActionControl(p)}
+
+                    <div class="price-block">
+                      <span class="price-now">${money(p.price)}</span>
+                      ${p.mrp ? `<span class="price-mrp">${money(p.mrp)}</span>` : ""}
+                      ${discount > 0 ? `<span class="discount-pill">${discount}% OFF</span>` : ""}
                     </div>
-                  </article>
-                `;
-              })
-              .join("")}
-          </div>
-        `;
-      }
+
+                    <div class="cta-row">
+                      <div class="action-slot" data-slot="${p.id}">
+                        ${renderActionControl(p)}
+                      </div>
+                      <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${p.id}">
+                        BUY NOW ${SVG.arrowUpRight}
+                      </button>
+                    </div>
+
+                    <div class="trust-strip">
+                      <div class="trust-cell">${SVG.zap}<span>Instant Delivery</span></div>
+                      <div class="trust-cell">${SVG.infinity}<span>Lifetime Access</span></div>
+                      <div class="trust-cell">${SVG.shield}<span>100% Secure UPI</span></div>
+                    </div>
+
+                    <div class="accordion">
+                      <div class="accordion-item ${p.featured ? "is-open" : ""}">
+                        <button type="button" class="accordion-trigger js-acc" aria-expanded="${p.featured ? "true" : "false"}">
+                          <span>What's Included</span>
+                          ${SVG.chevronDown}
+                        </button>
+                        <div class="accordion-panel" ${p.featured ? 'style="max-height: 260px;"' : ""}>
+                          <div class="accordion-body">
+                            <ul class="accordion-bullets">${includedHtml}</ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="accordion-item">
+                        <button type="button" class="accordion-trigger js-acc" aria-expanded="false">
+                          <span>How Delivery Works</span>
+                          ${SVG.chevronDown}
+                        </button>
+                        <div class="accordion-panel">
+                          <div class="accordion-body">${p.deliveryInfo}</div>
+                        </div>
+                      </div>
+
+                      <div class="accordion-item">
+                        <button type="button" class="accordion-trigger js-acc" aria-expanded="false">
+                          <span>Compatibility</span>
+                          ${SVG.chevronDown}
+                        </button>
+                        <div class="accordion-panel">
+                          <div class="accordion-body">${p.compatibility}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </section>
+            `;
+          }).join("")}
+        </div>
+      `;
     }
 
-    /* Render Upcoming Drops */
     function renderUpcomingDrops() {
       const drops = PRODUCTS_DATA.filter((p) => p.status === "coming_soon");
       if (drops.length === 0) {
@@ -2074,7 +1729,6 @@
         .join("");
     }
 
-    /* Cart Mutations & UI Sync */
     function updateQuantity(id, delta) {
       const next = (state.cart[id] || 0) + delta;
       if (next <= 0) delete state.cart[id];
@@ -2107,10 +1761,10 @@
       }
     }
 
-    /* Glossy B&W Checkout Bottom Sheet */
+    /* Real SuperProfile Checkout Cart Sheet (No Fake Unlock) */
     function renderCartSheet() {
       const { count, total, items } = getCartSummary();
-      $("cartSheetTitle").textContent = "Instant Checkout";
+      $("cartSheetTitle").textContent = "Secure Checkout";
 
       if (count === 0) {
         $("cartSheetBody").innerHTML = `
@@ -2126,7 +1780,7 @@
         .map(
           ({ product, qty }) => `
           <div class="cart-row">
-            <div class="cart-thumb">${product.image ? `<img src="${product.image}" alt="" />` : product.edition.replace("EDITION ", "E")}</div>
+            <div class="cart-thumb">${product.image ? `<img src="${product.image}" alt="" />` : product.edition.slice(0, 2)}</div>
             <div class="cart-row-info">
               <div class="cart-row-name">${product.name}</div>
               <div class="cart-row-price">${money(product.price * qty)}</div>
@@ -2141,203 +1795,36 @@
         )
         .join("");
 
-      const summaryDesc =
+      const actionButtonsHtml =
         items.length === 1
-          ? items[0].product.deliverables || items[0].product.name
-          : `${count} digital editions · Instant download bundle`;
-
-      const upiApps = ["GPay", "PhonePe", "Paytm", "Any UPI"];
-      const upiHtml = upiApps
-        .map(
-          (app) => `
-          <button type="button" class="upi-pill pressable js-upi ${state.selectedUpi === app ? "is-selected" : ""}" data-upi="${app}" role="radio" aria-checked="${state.selectedUpi === app}">
-            ${app}
-          </button>
-        `
-        )
-        .join("");
+          ? `
+            <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${items[0].product.id}">
+              PAY ${money(items[0].product.price)} VIA UPI ${SVG.arrowUpRight}
+            </button>
+          `
+          : items
+              .map(
+                ({ product }) => `
+                <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${product.id}" style="margin-bottom: 10px;">
+                  PAY ${money(product.price)} — ${product.edition} ${SVG.arrowUpRight}
+                </button>
+              `
+              )
+              .join("");
 
       $("cartSheetBody").innerHTML = `
         <div class="cart-items-list">${rowsHtml}</div>
 
         <div class="summary-card">
-          <span class="summary-deliverables">${summaryDesc}</span>
+          <span class="summary-deliverables">${items.length === 1 ? items[0].product.deliverables : `${count} digital editions · Instant download`}</span>
           <span class="summary-total">${money(total)}</span>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="checkoutEmail">Email for instant download link</label>
-          <input id="checkoutEmail" class="text-input" type="email" placeholder="you@example.com" value="${state.email}" autocomplete="email" />
-        </div>
-
-        <div class="form-group">
-          <span class="form-label">Select UPI App</span>
-          <div class="upi-grid" role="radiogroup" aria-label="Select UPI App">${upiHtml}</div>
-        </div>
-
-        <div id="checkoutError" class="inline-error"></div>
-
-        <div id="slideTrack" class="slide-track gloss-shimmer" role="button" tabindex="0" aria-label="Slide or Tap to Pay ${money(total)}">
-          <div id="slideKnob" class="slide-knob">${SVG.chevronRight}</div>
-          <span id="slideLabel" class="slide-label">Slide or Tap to Pay ${money(total)}</span>
-        </div>
-
-        <p class="checkout-subtext">100% Encrypted · Unlocks immediately in browser</p>
-      `;
-
-      $("checkoutEmail").addEventListener("input", (e) => {
-        state.email = e.target.value;
-      });
-
-      bindSlideToPay();
-    }
-
-    /* Interactive Slide-or-Tap to Pay (Touch + Mouse + Single Tap) */
-    function bindSlideToPay() {
-      const track = $("slideTrack");
-      const knob = $("slideKnob");
-      const label = $("slideLabel");
-      if (!track || !knob || !label) return;
-
-      let dragging = false;
-      let startX = 0;
-      let dx = 0;
-      let maxSlide = 1;
-      let moved = false;
-
-      const calcMax = () => Math.max(1, track.clientWidth - knob.clientWidth - 10);
-
-      const reset = () => {
-        knob.classList.add("is-snapping");
-        knob.style.transform = "translateX(0px)";
-        label.style.opacity = "1";
-      };
-
-      const complete = () => {
-        const email = state.email.trim();
-        const err = $("checkoutError");
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          err.textContent = "Please enter a valid email address for your instant download link.";
-          err.classList.add("is-visible");
-          reset();
-          $("checkoutEmail").focus();
-          return;
-        }
-        err.classList.remove("is-visible");
-        maxSlide = calcMax();
-        knob.classList.add("is-snapping");
-        knob.style.transform = `translateX(${maxSlide}px)`;
-        label.style.opacity = "1";
-        label.textContent = `Verifying ${state.selectedUpi}...`;
-        track.classList.add("is-processing");
-        processPayment();
-      };
-
-      const start = (x) => {
-        if (track.classList.contains("is-processing")) return;
-        dragging = true;
-        moved = false;
-        startX = x;
-        dx = 0;
-        maxSlide = calcMax();
-        knob.classList.remove("is-snapping");
-      };
-
-      const move = (x) => {
-        if (!dragging) return;
-        const delta = x - startX;
-        if (Math.abs(delta) > 6) moved = true;
-        dx = Math.max(0, Math.min(maxSlide, delta));
-        knob.style.transform = `translateX(${dx}px)`;
-        label.style.opacity = String(Math.max(0.25, 1 - (dx / maxSlide) * 0.85));
-      };
-
-      const end = () => {
-        if (!dragging) return;
-        dragging = false;
-        if (!moved || dx >= maxSlide * 0.65) complete();
-        else reset();
-      };
-
-      track.addEventListener("mousedown", (e) => start(e.clientX));
-      window.addEventListener("mousemove", (e) => move(e.clientX));
-      window.addEventListener("mouseup", end);
-
-      track.addEventListener("touchstart", (e) => { if (e.touches.length) start(e.touches[0].clientX); }, { passive: true });
-      track.addEventListener("touchmove", (e) => { if (dragging && e.touches.length) move(e.touches[0].clientX); }, { passive: true });
-      track.addEventListener("touchend", end);
-      track.addEventListener("touchcancel", reset);
-
-      track.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          complete();
-        }
-      });
-    }
-
-    function processPayment() {
-      const { items, total } = getCartSummary();
-      const email = state.email.trim();
-
-      setTimeout(() => {
-        const order = {
-          orderId: "SN-" + Math.floor(100000 + Math.random() * 900000),
-          email,
-          upi: state.selectedUpi,
-          total,
-          date: new Date().toLocaleDateString(),
-          items: items.map(({ product, qty }) => ({
-            id: product.id,
-            name: product.name,
-            fileName: product.fileName,
-            fileSize: product.fileSize,
-            qty
-          }))
-        };
-        saveOrder(order);
-        state.cart = {};
-        renderLiveCatalog();
-        updateCartUI();
-        renderSuccessSheet(order);
-      }, 600);
-    }
-
-    function renderSuccessSheet(order) {
-      $("cartSheetTitle").textContent = "Unlocked";
-      const first = order.items[0];
-      const listHtml = order.items
-        .map(
-          (item) => `
-          <div class="dl-row">
-            <div>
-              <div class="dl-name">${item.name}</div>
-              <div class="dl-meta">${item.fileSize || "Instant Download"}</div>
-            </div>
-            <button type="button" class="btn-dl-sm pressable js-dl" data-id="${item.id}" data-order="${order.orderId}">
-              ${SVG.download} Download
-            </button>
-          </div>
-        `
-        )
-        .join("");
-
-      $("cartSheetBody").innerHTML = `
-        <div class="success-box">
-          <div class="success-badge">${SVG.checkLg}</div>
-          <h3 class="success-title">Payment Successful</h3>
-          <p class="success-desc">Download link also sent to <strong>${order.email}</strong></p>
-          <span class="order-pill">Order ${order.orderId} · ${order.upi} · ${money(order.total)}</span>
-        </div>
-
-        <div class="dl-list">${listHtml}</div>
-
-        ${first ? `<button type="button" class="btn-solid-gloss gloss-shimmer pressable js-dl" data-id="${first.id}" data-order="${order.orderId}">${SVG.download} Download Files Now</button>` : ""}
-        <button type="button" class="btn-ghost-full pressable" data-close-all>Back to Store</button>
+        ${actionButtonsHtml}
+        <p class="checkout-subtext">100% Secure UPI Checkout · Files unlock immediately after payment</p>
       `;
     }
 
-    /* Search */
     function renderSearch(query) {
       const q = query.trim().toLowerCase();
       const matches = PRODUCTS_DATA.filter(
@@ -2356,7 +1843,7 @@
         .map((p) => {
           const btn =
             p.status === "live"
-              ? `<button type="button" class="btn-dl-sm pressable js-add" data-id="${p.id}">+ ADD · ${money(p.price)}</button>`
+              ? `<button type="button" class="btn-dl-sm pressable js-buy-now" data-id="${p.id}">BUY · ${money(p.price)}</button>`
               : `<button type="button" class="btn-notify pressable js-notify" data-drop="${p.id}" style="width: auto; padding: 0 14px;">Notify Me</button>`;
           return `
             <div class="search-row">
@@ -2371,13 +1858,14 @@
         .join("");
     }
 
-    /* Overlays */
     function closeAll() {
       $("backdrop").classList.remove("is-open");
-      ["menuDrawer", "searchSheet", "cartSheet", "notifySheet", "ordersSheet", "policySheet"].forEach((id) => {
+      ["menuDrawer", "searchSheet", "cartSheet", "notifySheet", "policySheet"].forEach((id) => {
         const el = $(id);
-        el.classList.remove("is-open");
-        el.setAttribute("aria-hidden", "true");
+        if (el) {
+          el.classList.remove("is-open");
+          el.setAttribute("aria-hidden", "true");
+        }
       });
       document.body.style.overflow = "";
     }
@@ -2386,12 +1874,13 @@
       closeAll();
       $("backdrop").classList.add("is-open");
       const el = $(id);
-      el.classList.add("is-open");
-      el.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      if (el) {
+        el.classList.add("is-open");
+        el.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
     }
 
-    /* Event Bindings */
     function initEvents() {
       $("btnOpenMenu").addEventListener("click", () => openSheet("menuDrawer"));
       $("btnOpenSearch").addEventListener("click", () => {
@@ -2412,13 +1901,6 @@
       };
       $("btnOpenCart").addEventListener("click", openCart);
       $("floatingCart").addEventListener("click", openCart);
-
-      $("btnDrawerOrders").addEventListener("click", () => {
-        $("lookupError").classList.remove("is-visible");
-        $("lookupResults").innerHTML = "";
-        openSheet("ordersSheet");
-      });
-
       $("backdrop").addEventListener("click", closeAll);
 
       $("btnSubmitNotify").addEventListener("click", () => {
@@ -2432,42 +1914,6 @@
         const name = state.activeDrop ? state.activeDrop.name : "this drop";
         closeAll();
         showToast(`Added to waitlist for ${name}`);
-      });
-
-      $("btnLookupOrders").addEventListener("click", () => {
-        const email = $("lookupEmail").value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          $("lookupError").textContent = "Please enter a valid email address.";
-          $("lookupError").classList.add("is-visible");
-          return;
-        }
-        $("lookupError").classList.remove("is-visible");
-        const orders = getOrders(email);
-        if (!orders.length) {
-          $("lookupResults").innerHTML = `<p style="font-size: 13px; color: var(--ink-secondary); text-align: center;">No orders found for ${email} on this device.</p>`;
-          return;
-        }
-        $("lookupResults").innerHTML = orders
-          .map(
-            (ord) => `
-            <div style="margin-bottom: 14px;">
-              <div style="font-size: 11px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 8px;">ORDER ${ord.orderId} · ${ord.date}</div>
-              <div class="dl-list">
-                ${ord.items
-                  .map(
-                    (it) => `
-                  <div class="dl-row">
-                    <div class="dl-name">${it.name}</div>
-                    <button type="button" class="btn-dl-sm pressable js-dl" data-id="${it.id}" data-order="${ord.orderId}">${SVG.download} Download</button>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
-            </div>
-          `
-          )
-          .join("");
       });
 
       document.addEventListener("click", (e) => {
@@ -2503,11 +1949,15 @@
           return;
         }
 
-       const buy = e.target.closest(".js-buy-now");
-if (buy) {
-  window.location.href = "https://imjo.in/WSecVn";
-  return;
-}
+        const buy = e.target.closest(".js-buy-now");
+        if (buy) {
+          const id = buy.getAttribute("data-id");
+          const prod = PRODUCTS_DATA.find((p) => p.id === id);
+          if (prod && prod.buyUrl) {
+            window.location.href = prod.buyUrl;
+          }
+          return;
+        }
 
         const inc = e.target.closest(".js-inc");
         if (inc) {
@@ -2533,23 +1983,6 @@ if (buy) {
             openSheet("notifySheet");
           }
           return;
-        }
-
-        const upi = e.target.closest(".js-upi");
-        if (upi) {
-          state.selectedUpi = upi.getAttribute("data-upi");
-          document.querySelectorAll(".js-upi").forEach((el) => {
-            const active = el.getAttribute("data-upi") === state.selectedUpi;
-            el.classList.toggle("is-selected", active);
-            el.setAttribute("aria-checked", String(active));
-          });
-          return;
-        }
-
-        const dl = e.target.closest(".js-dl");
-        if (dl) {
-          const prod = PRODUCTS_DATA.find((p) => p.id === dl.getAttribute("data-id"));
-          if (prod) triggerDownload(prod, dl.getAttribute("data-order"));
         }
       });
 
