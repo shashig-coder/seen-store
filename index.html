@@ -1208,20 +1208,20 @@
       <div class="top-bar-row">
         <span id="liveEyebrow" class="eyebrow">
           <span class="eyebrow-dot"></span>
-          <span>FEATURED DROP · NOW AVAILABLE</span>
+          <span>LAUNCH OFFER · NOW AVAILABLE</span>
         </span>
 
-        <!-- Clean Apple-Style PC / Android Edition Switcher -->
+        <!-- Clean Apple-Style Android / PC Edition Switcher -->
         <div class="edition-switcher" role="tablist" aria-label="Select device edition">
-          <button type="button" class="switch-tab pressable is-active" data-edition="seen-pc" role="tab" aria-selected="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            <span>PC</span>
-            <span class="switch-tab-price">₹123</span>
-          </button>
-          <button type="button" class="switch-tab pressable" data-edition="seen-android" role="tab" aria-selected="false">
+          <button type="button" class="switch-tab pressable is-active" data-edition="seen-android" role="tab" aria-selected="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             <span>ANDROID</span>
-            <span class="switch-tab-price">₹72</span>
+            <span class="switch-tab-price">₹29</span>
+          </button>
+          <button type="button" class="switch-tab pressable" data-edition="seen-pc" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>PC</span>
+            <span class="switch-tab-price">₹59</span>
           </button>
         </div>
       </div>
@@ -1366,8 +1366,8 @@
         name: "4K HIGH QUALITY CC — PC",
         deliverables: "Studio .ffx Presets + 4K Sharpness + Setup Guide",
         subtitle: "Extreme texture, razor-sharp 4K clarity & cinematic color grading built for desktop creators.",
-        price: 123,
-        mrp: 299,
+        price: 59,
+        mrp: 199,
         rating: 4.9,
         reviews: 128,
         image: "assets/edition-02.jpg",
@@ -1375,7 +1375,7 @@
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc--pc-",
         switchPrompt: "Editing on a phone instead?",
         switchTargetId: "seen-android",
-        switchLabel: "Switch to Android (₹72) →",
+        switchLabel: "Switch to Android (₹29) →",
         features: [
           { icon: "sliders", label: "Pro Color\n& Texture" },
           { icon: "hd4k", label: "4K Ultra\nSharpness" },
@@ -1396,12 +1396,12 @@
         status: "live",
         isPro: false,
         edition: "ANDROID EDITION",
-        badgeRight: "MOBILE READY",
+        badgeRight: "LAUNCH OFFER",
         name: "4K HIGH QUALITY CC — ANDROID",
         deliverables: "Mobile 4K CC Presets + Quick Import Guide",
         subtitle: "Razor-sharp 4K texture & high-contrast color grading tuned for fast Android mobile editing.",
-        price: 72,
-        mrp: 199,
+        price: 29,
+        mrp: 149,
         rating: 4.8,
         reviews: 94,
         image: "assets/edition-01.jpg",
@@ -1409,7 +1409,7 @@
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc---android-",
         switchPrompt: "Want full desktop .ffx presets?",
         switchTargetId: "seen-pc",
-        switchLabel: "Switch to PC Pro (₹123) →",
+        switchLabel: "Switch to PC Pro (₹59) →",
         features: [
           { icon: "sliders", label: "Cinematic\nColor" },
           { icon: "hd4k", label: "4K Crisp\nTexture" },
@@ -1494,7 +1494,7 @@
     };
 
     const state = {
-      activeEditionId: "seen-pc",
+      activeEditionId: "seen-android",
       cart: {},
       activeDrop: null,
       theme: "light",
