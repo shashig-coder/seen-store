@@ -280,7 +280,7 @@
     }
 
     /* ==========================================================================
-       4. MAIN LAYOUT & APPLE-STYLE EDITION SWITCHER
+       4. MAIN LAYOUT & APPLE-STYLE 3-SECTION EDITION SWITCHER
        ========================================================================== */
     .main-wrap {
       flex: 1;
@@ -337,33 +337,51 @@
       color: var(--ink-muted);
     }
 
-    /* Sleek Segmented Switcher (Android ₹112 | PC ₹406) */
+    /* Sleek 3-Tab Segmented Switcher (Preset ₹43 | Android ₹112 | PC ₹406) */
     .edition-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
       padding: 4px;
       border-radius: 16px;
       background-color: var(--surface);
       border: 1px solid var(--border);
       width: 100%;
-      max-width: 400px;
+      max-width: 520px;
     }
 
     .switch-tab {
       position: relative;
       height: 42px;
-      padding: 0 12px;
+      padding: 0 6px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      font-size: 12px;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--ink-secondary);
       transition: all 200ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .switch-tab svg {
+      flex-shrink: 0;
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .switch-tab {
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      .switch-tab svg {
+        display: block;
+      }
     }
 
     .switch-tab.is-active {
@@ -373,10 +391,14 @@
     }
 
     .switch-tab-price {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       opacity: 0.85;
       font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 480px) {
+      .switch-tab-price { font-size: 11.5px; }
     }
 
     .switch-tab.is-active .switch-tab-price { opacity: 1; }
@@ -1064,7 +1086,7 @@
         <polyline points="12 9 12 13 14.5 14.5"></polyline>
         <line x1="9" y1="2" x2="15" y2="2"></line>
       </svg>
-      <span>LAUNCH OFFER ENDS IN <span id="topCountdown" class="urgency-timer">02:14:38</span> · RETURNS TO <span id="topReturnPrice">₹149</span></span>
+      <span>LAUNCH OFFER ENDS IN <span id="topCountdown" class="urgency-timer">02:14:38</span> · RETURNS TO <span id="topReturnPrice">₹99</span></span>
     </div>
   </div>
 
@@ -1077,15 +1099,20 @@
           <span>LIMITED LAUNCH DROP · LIVE</span>
         </span>
 
-        <!-- Apple-Style Android / PC Edition Switcher -->
-        <div class="edition-switcher" role="tablist" aria-label="Select device edition">
-          <button type="button" class="switch-tab pressable is-active" data-edition="seen-android" role="tab" aria-selected="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        <!-- Apple-Style 3-Section Switcher (Preset ₹43 | Android ₹112 | PC ₹406) -->
+        <div class="edition-switcher" role="tablist" aria-label="Select edition">
+          <button type="button" class="switch-tab pressable is-active" data-edition="seen-preset" role="tab" aria-selected="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>PRESET</span>
+            <span class="switch-tab-price">₹43</span>
+          </button>
+          <button type="button" class="switch-tab pressable" data-edition="seen-android" role="tab" aria-selected="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             <span>ANDROID</span>
             <span class="switch-tab-price">₹112</span>
           </button>
           <button type="button" class="switch-tab pressable" data-edition="seen-pc" role="tab" aria-selected="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
             <span>PC</span>
             <span class="switch-tab-price">₹406</span>
           </button>
@@ -1154,7 +1181,7 @@
     </div>
     <div class="sheet-body">
       <div class="form-group">
-        <input id="searchInput" class="text-input" type="search" placeholder="Search Android, PC, or upcoming drops..." autocomplete="off" />
+        <input id="searchInput" class="text-input" type="search" placeholder="Search Preset, Android, PC, or upcoming drops..." autocomplete="off" />
       </div>
       <div id="searchResults"></div>
     </div>
@@ -1198,6 +1225,40 @@
 
   <script>
     const PRODUCTS_DATA = [
+      {
+        id: "seen-preset",
+        status: "live",
+        edition: "SINGLE PRESET",
+        name: "PRESET",
+        subtitle: "Signature single 4K CC preset engineered for instant cinematic depth, clean contrast, and crisp detail.",
+        price: 43,
+        mrp: 99,
+        rating: 4.9,
+        reviews: 76,
+        recentBought: 112,
+        claimedPct: 88,
+        slotsLeft: 12,
+        image: "assets/edition-03.jpg",
+        fallbackImages: ["assets/edition-03.png", "assets/edition-03.webp", "assets/edition-01.jpg"],
+        buyUrl: "https://superprofile.bio/vp/MnCPKiIc",
+        switchPrompt: "Want the full Android CC Pack?",
+        switchTargetId: "seen-android",
+        switchLabel: "Switch to Android Pack (₹112) →",
+        features: [
+          { icon: "sliders", label: "Signature\nLook" },
+          { icon: "hd4k", label: "4K Crisp\nClarity" },
+          { icon: "layers", label: "Single\nPreset" },
+          { icon: "zap", label: "1-Click\nApply" }
+        ],
+        whatsIncluded: [
+          "1 Signature High-Quality 4K CC Preset file",
+          "Balanced highlights, deep contrast & sharp micro-detail",
+          "Fast import & quick setup guide included",
+          "Instant download + lifetime access"
+        ],
+        deliveryInfo: "Unlocks immediately after UPI payment on SuperProfile, plus a backup download link sent to your email.",
+        compatibility: "Ready for fast 1-click import into your editing workflow."
+      },
       {
         id: "seen-android",
         status: "live",
@@ -1248,9 +1309,9 @@
         image: "assets/edition-02.jpg",
         fallbackImages: ["assets/editon-02.jpg", "assets/edition-01.jpg"],
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc--pc-",
-        switchPrompt: "Editing on a phone instead?",
-        switchTargetId: "seen-android",
-        switchLabel: "Switch to Android (₹112) →",
+        switchPrompt: "Just want a single preset first?",
+        switchTargetId: "seen-preset",
+        switchLabel: "Switch to Preset (₹43) →",
         features: [
           { icon: "sliders", label: "Pro Color\n& Texture" },
           { icon: "hd4k", label: "4K Ultra\nSharpness" },
@@ -1334,7 +1395,7 @@
     };
 
     const state = {
-      activeEditionId: "seen-android",
+      activeEditionId: "seen-preset",
       activeDrop: null,
       theme: "light",
       toastTimer: null
