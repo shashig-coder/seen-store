@@ -1564,7 +1564,7 @@
 
             <!-- Single Frictionless Full-Width CTA -->
             <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${p.id}">
-              ${SVG.download} DOWNLOAD NOW · ${money(p.price)}
+             ${SVG.download} DOWNLOAD NOW
             </button>
 
             <div class="cta-trust-line">
@@ -1655,7 +1655,7 @@
 
       $("searchResults").innerHTML = matches.map((p) => {
         const btn = p.status === "live"
-          ? `<button type="button" class="btn-dl-sm pressable js-buy-now" data-id="${p.id}">DOWNLOAD · ${money(p.price)}</button>`
+          ? `<button type="button" class="btn-dl-sm pressable js-buy-now" data-id="${p.id}">DOWNLOAD NOW</button>`
           : `<button type="button" class="btn-notify pressable js-notify" data-drop="${p.id}" style="width: auto; padding: 0 14px;">Notify Me</button>`;
         return `
           <div class="search-row">
