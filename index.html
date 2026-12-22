@@ -347,71 +347,26 @@
       color: var(--ink-muted);
     }
 
-    /* Sleek 3-Tab Segmented Switcher (Preset ₹29 | Android ₹112 | PC ₹406) */
-    .edition-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
-      padding: 4px;
-      border-radius: 16px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      width: 100%;
-      max-width: 520px;
-    }
-
-    .switch-tab {
-      position: relative;
-      height: 42px;
-      padding: 0 6px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--ink-secondary);
-      transition: all 200ms var(--ease);
-      white-space: nowrap;
-    }
-
-    .switch-tab svg {
-      flex-shrink: 0;
-      display: none;
-    }
-
-    @media (min-width: 480px) {
-      .switch-tab {
-        padding: 0 10px;
-        gap: 6px;
-        font-size: 12px;
-        letter-spacing: 0.04em;
-      }
-      .switch-tab svg {
-        display: block;
-      }
-    }
-
-    .switch-tab.is-active {
-      background: var(--btn-gloss);
-      color: var(--btn-ink);
-      box-shadow: var(--btn-inset), var(--shadow-sm);
-    }
-
-    .switch-tab-price {
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.85;
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (min-width: 480px) {
-      .switch-tab-price { font-size: 11.5px; }
-    }
-
-    .switch-tab.is-active .switch-tab-price { opacity: 1; }
+    /* ===== STORE GRID + PRODUCT PAGE ===== */
+    .store-head { margin-bottom: 18px; }
+    .store-title { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; }
+    .store-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; margin-bottom: 44px; }
+    @media (min-width: 768px) { .store-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; } }
+    .p-card { display: flex; flex-direction: column; }
+    .p-thumb { position: relative; aspect-ratio: 1 / 1; border-radius: var(--r-lg); overflow: hidden; background: var(--canvas-bg); border: 1px solid var(--border); margin-bottom: 9px; display: flex; align-items: center; justify-content: center; }
+    .p-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .p-thumb.no-img::before { content: "SEEN"; font-weight: 800; letter-spacing: 0.24em; color: var(--ink-muted); }
+    .p-badge { position: absolute; top: 8px; left: 8px; padding: 4px 9px; border-radius: var(--r-pill); background: #0A0A0A; color: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; }
+    .p-name { font-size: 12.5px; font-weight: 700; text-transform: uppercase; line-height: 1.35; min-height: 2.7em; }
+    .p-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .p-price b { font-size: 18px; color: var(--price-green); }
+    .p-price s { font-size: 12px; color: var(--ink-muted); }
+    .p-price em { font-size: 11px; font-weight: 700; font-style: normal; color: var(--green-pill-ink); }
+    .page-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .back-link, .share-btn { height: 36px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--border-strong); display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; }
+    .more-section { padding-top: 28px; border-top: 1px solid var(--border); }
+    .more-section .eyebrow { margin-bottom: 16px; }
+    .more-section .store-grid { margin-top: 0; }
 
     /* ==========================================================================
        5. FLAGSHIP STUDIO PRODUCT SPOTLIGHT + FOMO OFFER BOX
@@ -500,6 +455,7 @@
     }
 
     .flagship-info {
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
@@ -701,30 +657,6 @@
     }
 
     .cta-trust-line svg { color: var(--ink); flex-shrink: 0; }
-
-    /* Quick Cross-Switch Nudge */
-    .cross-switch-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background-color: var(--surface);
-      border: 1px dashed var(--border-strong);
-      margin-bottom: 20px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-    }
-
-    .cross-switch-btn {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      white-space: nowrap;
-    }
 
     /* Hairline Accordion */
     .accordion { border-top: 1px solid var(--border); }
@@ -1092,7 +1024,7 @@
           </button>
         </div>
 
-        <a href="#" class="brand-logo" aria-label="SEEN Home">SEEN</a>
+        <a href="#home" class="brand-logo" aria-label="SEEN Home">SEEN</a>
 
         <div class="header-right">
           <button id="btnHeaderTheme" class="icon-btn" type="button" aria-label="Toggle theme"></button>
@@ -1100,47 +1032,20 @@
       </div>
     </header>
 
-    <div class="urgency-bar" role="status" aria-live="off">
+    <div id="offerBar" class="urgency-bar" role="status" aria-live="off">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="13" r="8"></circle>
         <polyline points="12 9 12 13 14.5 14.5"></polyline>
         <line x1="9" y1="2" x2="15" y2="2"></line>
       </svg>
-      <span>LAUNCH OFFER ENDS IN <span id="topCountdown" class="urgency-timer">02:14:38</span> · RETURNS TO <span id="topReturnPrice">₹99</span></span>
+      <span id="barStatic" hidden></span>
+      <span id="barTimer">LAUNCH OFFER ENDS IN <span id="topCountdown" class="urgency-timer">02:14:38</span> · RETURNS TO <span id="topReturnPrice">₹99</span></span>
     </div>
   </div>
 
   <!-- MAIN CONTENT -->
   <main class="main-wrap">
-    <section aria-labelledby="liveEyebrow">
-      <div class="top-bar-row">
-        <span id="liveEyebrow" class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span>LIMITED LAUNCH DROP · LIVE</span>
-        </span>
-
-        <!-- Apple-Style 3-Section Switcher (Preset ₹29 | Android ₹112 | PC ₹406) -->
-        <div class="edition-switcher" role="tablist" aria-label="Select edition">
-          <button type="button" class="switch-tab pressable is-active" data-edition="seen-preset" role="tab" aria-selected="true">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            <span>PRESET</span>
-            <span class="switch-tab-price">₹29</span>
-          </button>
-          <button type="button" class="switch-tab pressable" data-edition="seen-android" role="tab" aria-selected="false">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            <span>ANDROID</span>
-            <span class="switch-tab-price">₹112</span>
-          </button>
-          <button type="button" class="switch-tab pressable" data-edition="seen-pc" role="tab" aria-selected="false">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            <span>PC</span>
-            <span class="switch-tab-price">₹406</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="liveCatalogContainer"></div>
-    </section>
+    <div id="liveCatalogContainer"></div>
 
     <section id="upcomingSection" class="upcoming-section" aria-labelledby="upcomingEyebrow">
       <div class="section-header-row">
@@ -1178,7 +1083,11 @@
       </button>
     </div>
     <div class="drawer-list">
-      <button type="button" class="drawer-item pressable" data-close-all>Store</button>
+      <a href="#home" class="drawer-item pressable" data-close-all>All Products</a>
+      <a href="#sfx" class="drawer-item pressable" data-close-all>Sound Effects Pack</a>
+      <a href="#preset" class="drawer-item pressable" data-close-all>Preset</a>
+      <a href="#android" class="drawer-item pressable" data-close-all>4K CC Pack Android</a>
+      <a href="#pc" class="drawer-item pressable" data-close-all>4K CC Pack PC</a>
       <button type="button" class="drawer-item pressable" data-policy="support">Support</button>
       <div class="drawer-sep"></div>
       <button id="btnDrawerTheme" type="button" class="drawer-item pressable">
@@ -1201,7 +1110,7 @@
     </div>
     <div class="sheet-body">
       <div class="form-group">
-        <input id="searchInput" class="text-input" type="search" placeholder="Search Preset, Android, PC, or upcoming drops..." autocomplete="off" />
+        <input id="searchInput" class="text-input" type="search" placeholder="Search products..." autocomplete="off" />
       </div>
       <div id="searchResults"></div>
     </div>
@@ -1246,7 +1155,34 @@
   <script>
     const PRODUCTS_DATA = [
       {
+        id: "seen-sfx",
+        slug: "sfx",
+        status: "live",
+        isNew: true,
+        edition: "SFX PACK",
+        name: "SOUND EFFECTS PACK",
+        subtitle: "Sound effects for your Reels, Shorts and video edits.",
+        price: 19,
+        mrp: 143,
+        image: "assets/edition_05.jpg",
+        fallbackImages: ["assets/edition_05.png", "assets/edition_05.webp", "assets/edition_05.jpeg"],
+        buyUrl: "https://superprofile.bio/vp/M6Zg0UiF",
+        features: [
+          { icon: "sliders", label: "Sound\nEffects" },
+          { icon: "layers", label: "Reels &\nShorts" },
+          { icon: "zap", label: "Easy\nImport" },
+          { icon: "download", label: "Instant\nDownload" }
+        ],
+        whatsIncluded: [
+          "Sound Effects (SFX) Pack for video editing",
+          "Instant download + lifetime access"
+        ],
+        deliveryInfo: "Unlocks immediately after UPI payment on SuperProfile, plus a backup download link sent to your email.",
+        compatibility: "For video editing apps that support importing audio."
+      },
+      {
         id: "seen-preset",
+        slug: "preset",
         status: "live",
         edition: "SINGLE PRESET",
         name: "PRESET",
@@ -1261,9 +1197,6 @@
         image: "assets/edition-03.jpg",
         fallbackImages: ["assets/edition-03.png", "assets/edition-03.webp", "assets/edition-01.jpg"],
         buyUrl: "https://superprofile.bio/vp/MnCPKiIc",
-        switchPrompt: "Want the full Android CC Pack?",
-        switchTargetId: "seen-android",
-        switchLabel: "Switch to Android Pack (₹112) →",
         features: [
           { icon: "sliders", label: "Signature\nLook" },
           { icon: "hd4k", label: "4K Crisp\nClarity" },
@@ -1281,6 +1214,7 @@
       },
       {
         id: "seen-android",
+        slug: "android",
         status: "live",
         edition: "ANDROID EDITION",
         name: "4K HIGH QUALITY CC PACK — ANDROID",
@@ -1295,9 +1229,6 @@
         image: "assets/edition-01.jpg",
         fallbackImages: ["assets/android-cc.jpg"],
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc---android-",
-        switchPrompt: "Editing on PC / After Effects?",
-        switchTargetId: "seen-pc",
-        switchLabel: "Switch to PC Pro (₹406) →",
         features: [
           { icon: "sliders", label: "Cinematic\nColor" },
           { icon: "hd4k", label: "4K Crisp\nTexture" },
@@ -1315,6 +1246,7 @@
       },
       {
         id: "seen-pc",
+        slug: "pc",
         status: "live",
         edition: "PC EDITION",
         name: "4K HIGH QUALITY CC PACK — PC",
@@ -1329,9 +1261,6 @@
         image: "assets/edition-02.jpg",
         fallbackImages: ["assets/editon-02.jpg", "assets/edition-01.jpg"],
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc--pc-",
-        switchPrompt: "Just want a single preset first?",
-        switchTargetId: "seen-preset",
-        switchLabel: "Switch to Preset (₹43) →",
         features: [
           { icon: "sliders", label: "Pro Color\n& Texture" },
           { icon: "hd4k", label: "4K Ultra\nSharpness" },
@@ -1415,7 +1344,6 @@
     };
 
     const state = {
-      activeEditionId: "seen-preset",
       activeDrop: null,
       theme: "light",
       toastTimer: null
@@ -1439,6 +1367,8 @@
         imgEl.src = next;
       } else {
         imgEl.onerror = null;
+        imgEl.parentElement.classList.add("no-img");
+        imgEl.style.display = "none";
       }
     }
 
@@ -1491,130 +1421,138 @@
       $("drawerThemePill").textContent = state.theme === "dark" ? "Dark" : "Light";
     }
 
-    function selectEdition(editionId) {
-      state.activeEditionId = editionId;
-      document.querySelectorAll("[data-edition]").forEach((btn) => {
-        const isActive = btn.getAttribute("data-edition") === editionId;
-        btn.classList.toggle("is-active", isActive);
-        btn.setAttribute("aria-selected", String(isActive));
-      });
-      renderLiveCatalog();
+    const liveProducts = () => PRODUCTS_DATA.filter((p) => p.status === "live");
+    const offPct = (p) => p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+    const productUrl = (p) => `${location.href.split("#")[0].split("?")[0]}#${p.slug}`;
+
+    function currentProduct() {
+      const hash = location.hash.slice(1).toLowerCase();
+      const slug = hash || (new URLSearchParams(location.search).get("p") || "").toLowerCase();
+      return liveProducts().find((p) => p.slug === slug) || null;
     }
 
-    function renderLiveCatalog() {
-      const p = PRODUCTS_DATA.find((item) => item.id === state.activeEditionId) || PRODUCTS_DATA[0];
-      const discountPct = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-      const fallbacks = (p.fallbackImages || []).join("|");
-      const includedHtml = (p.whatsIncluded || [])
-        .map((line) => `<li>${SVG.check}<span>${line}</span></li>`)
-        .join("");
-      const featuresHtml = (p.features || [])
-        .map((f) => `
-          <div class="feature-tile">
-            ${SVG[f.icon] || SVG.zap}
-            <span>${f.label.replace("\n", "<br/>")}</span>
+    function cardHtml(p) {
+      return `
+        <a class="p-card pressable" href="#${p.slug}">
+          <div class="p-thumb">
+            <img src="${p.image}" alt="${p.name}" data-fallbacks="${(p.fallbackImages || []).join("|")}" onerror="handleImageFallback(this, this.getAttribute('data-fallbacks'))" />
+            ${p.isNew ? `<span class="p-badge">NEW</span>` : ""}
           </div>
-        `)
-        .join("");
+          <h3 class="p-name">${p.name}</h3>
+          <div class="p-price"><b>${money(p.price)}</b><s>${money(p.mrp)}</s><em>${offPct(p)}% OFF</em></div>
+        </a>`;
+    }
 
-      if ($("topReturnPrice") && p.mrp) {
-        $("topReturnPrice").textContent = money(p.mrp);
+    function updateBar(p) {
+      const useTimer = Boolean(p) && !p.isNew;
+      $("barTimer").hidden = !useTimer;
+      $("barStatic").hidden = useTimer;
+      $("barStatic").textContent = p && p.isNew ? `LAUNCH OFFER · ${offPct(p)}% OFF` : "INSTANT UPI DOWNLOAD · LIFETIME ACCESS";
+      if (useTimer) $("topReturnPrice").textContent = money(p.mrp);
+    }
+
+    function renderHome() {
+      document.title = "SEEN — Digital Editions";
+      updateBar(null);
+      $("liveCatalogContainer").innerHTML = `
+        <section class="animate-switch">
+          <div class="store-head">
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span>SEEN STORE</span></span>
+            <h1 class="store-title">All Products</h1>
+          </div>
+          <div class="store-grid">${liveProducts().map(cardHtml).join("")}</div>
+        </section>`;
+    }
+
+    async function shareProduct(p) {
+      const url = productUrl(p);
+      if (navigator.share) {
+        try { await navigator.share({ title: `${p.name} — SEEN`, url }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
       }
+      try { await navigator.clipboard.writeText(url); showToast("Link copied"); }
+      catch (e) { window.prompt("Copy this link:", url); }
+    }
+
+    function renderProduct(p) {
+      document.title = `${p.name} — SEEN`;
+      updateBar(p);
+      const discountPct = offPct(p);
+      const fallbacks = (p.fallbackImages || []).join("|");
+      const includedHtml = p.whatsIncluded.map((line) => `<li>${SVG.check}<span>${line}</span></li>`).join("");
+      const featuresHtml = p.features
+        .map((f) => `<div class="feature-tile">${SVG[f.icon] || SVG.zap}<span>${f.label.replace("\n", "<br/>")}</span></div>`)
+        .join("");
+      const acc = (title, body) => `
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger js-acc" aria-expanded="false"><span>${title}</span>${SVG.chevronDown}</button>
+          <div class="accordion-panel"><div class="accordion-body">${body}</div></div>
+        </div>`;
 
       $("liveCatalogContainer").innerHTML = `
+        <div class="page-bar">
+          <a class="back-link pressable" href="#home">← All Products</a>
+          <button type="button" class="share-btn pressable js-share" data-id="${p.id}">Share Link</button>
+        </div>
+
         <article class="flagship-grid animate-switch">
           <div class="product-frame">
             <img src="${p.image}" alt="${p.name}" data-fallbacks="${fallbacks}" onerror="handleImageFallback(this, this.getAttribute('data-fallbacks'))" />
             <span class="corner-tag">${p.edition}</span>
-            <span class="social-proof-pill">
-              <span class="live-dot"></span>
-              <span>${p.recentBought} bought in last 24h</span>
-            </span>
+            ${p.recentBought ? `<span class="social-proof-pill"><span class="live-dot"></span><span>${p.recentBought} bought in last 24h</span></span>` : ""}
           </div>
 
           <div class="flagship-info">
             <h1 class="flagship-title">${p.name}</h1>
             <p class="flagship-desc">${p.subtitle}</p>
-
             <div class="feature-tiles">${featuresHtml}</div>
 
+            ${p.rating ? `
             <div class="rating-bar" aria-label="Rated ${p.rating} out of 5 from ${p.reviews} verified downloads">
-              <span class="stars-group">${SVG.star}${SVG.star}${SVG.star}${SVG.star}${SVG.star}</span>
+              <span class="stars-group">${SVG.star.repeat(5)}</span>
               <span class="rating-score">${p.rating.toFixed(1)}</span>
               <span>(${p.reviews} verified downloads)</span>
-            </div>
+            </div>` : ""}
 
-            <!-- FOMO Offer & Scarcity Box -->
             <div class="offer-box">
-              <div class="offer-top-row">
+              <div class="offer-top-row"${p.claimedPct ? "" : ' style="margin-bottom:0"'}>
                 <span class="price-now">${money(p.price)}</span>
-                ${p.mrp ? `<span class="price-mrp">${money(p.mrp)}</span>` : ""}
+                <span class="price-mrp">${money(p.mrp)}</span>
                 ${discountPct > 0 ? `<span class="save-pill">${discountPct}% OFF</span>` : ""}
               </div>
-
-              <div class="scarcity-track" aria-hidden="true">
-                <div class="scarcity-fill" style="width: ${p.claimedPct}%;"></div>
-              </div>
-
+              ${p.claimedPct ? `
+              <div class="scarcity-track" aria-hidden="true"><div class="scarcity-fill" style="width: ${p.claimedPct}%;"></div></div>
               <div class="scarcity-meta">
                 <span>Launch price slots: <strong>${p.claimedPct}% claimed</strong></span>
                 <span><strong>Only ${p.slotsLeft} left</strong> at ${money(p.price)}</span>
-              </div>
+              </div>` : ""}
             </div>
 
-            <!-- Single Frictionless Full-Width CTA -->
-            <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${p.id}">
-             ${SVG.download} DOWNLOAD NOW
-            </button>
-
-            <div class="cta-trust-line">
-              ${SVG.lock}
-              <span>Instant UPI Download · Lifetime Access</span>
-            </div>
-
-            <div class="cross-switch-bar">
-              <span>${p.switchPrompt}</span>
-              <button type="button" class="cross-switch-btn pressable" data-edition="${p.switchTargetId}">
-                ${p.switchLabel}
-              </button>
-            </div>
+            <button type="button" class="btn-solid-gloss gloss-shimmer pressable js-buy-now" data-id="${p.id}">${SVG.download} DOWNLOAD NOW</button>
+            <div class="cta-trust-line">${SVG.lock}<span>Instant UPI Download · Lifetime Access</span></div>
 
             <div class="accordion">
               <div class="accordion-item is-open">
-                <button type="button" class="accordion-trigger js-acc" aria-expanded="true">
-                  <span>What's Included</span>
-                  ${SVG.chevronDown}
-                </button>
-                <div class="accordion-panel" style="max-height: 260px;">
-                  <div class="accordion-body">
-                    <ul class="accordion-bullets">${includedHtml}</ul>
-                  </div>
-                </div>
+                <button type="button" class="accordion-trigger js-acc" aria-expanded="true"><span>What's Included</span>${SVG.chevronDown}</button>
+                <div class="accordion-panel" style="max-height: 260px;"><div class="accordion-body"><ul class="accordion-bullets">${includedHtml}</ul></div></div>
               </div>
-
-              <div class="accordion-item">
-                <button type="button" class="accordion-trigger js-acc" aria-expanded="false">
-                  <span>How Delivery Works</span>
-                  ${SVG.chevronDown}
-                </button>
-                <div class="accordion-panel">
-                  <div class="accordion-body">${p.deliveryInfo}</div>
-                </div>
-              </div>
-
-              <div class="accordion-item">
-                <button type="button" class="accordion-trigger js-acc" aria-expanded="false">
-                  <span>Compatibility</span>
-                  ${SVG.chevronDown}
-                </button>
-                <div class="accordion-panel">
-                  <div class="accordion-body">${p.compatibility}</div>
-                </div>
-              </div>
+              ${acc("How Delivery Works", p.deliveryInfo)}
+              ${acc("Compatibility", p.compatibility)}
             </div>
           </div>
         </article>
-      `;
+
+        <section class="more-section">
+          <span class="eyebrow">MORE FROM SEEN</span>
+          <div class="store-grid">${liveProducts().filter((x) => x.id !== p.id).map(cardHtml).join("")}</div>
+        </section>`;
+    }
+
+    function route() {
+      closeAll();
+      const p = currentProduct();
+      if (p) renderProduct(p); else renderHome();
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function renderUpcomingDrops() {
@@ -1655,7 +1593,7 @@
 
       $("searchResults").innerHTML = matches.map((p) => {
         const btn = p.status === "live"
-          ? `<button type="button" class="btn-dl-sm pressable js-buy-now" data-id="${p.id}">DOWNLOAD NOW</button>`
+          ? `<a class="btn-dl-sm pressable" href="#${p.slug}" data-close-all>VIEW ${money(p.price)}</a>`
           : `<button type="button" class="btn-notify pressable js-notify" data-drop="${p.id}" style="width: auto; padding: 0 14px;">Notify Me</button>`;
         return `
           <div class="search-row">
@@ -1721,13 +1659,6 @@
       });
 
       document.addEventListener("click", (e) => {
-        const edBtn = e.target.closest("[data-edition]");
-        if (edBtn) {
-          selectEdition(edBtn.getAttribute("data-edition"));
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
-
         if (e.target.closest("[data-close-all]")) {
           closeAll();
           return;
@@ -1751,6 +1682,12 @@
           const open = item.classList.toggle("is-open");
           acc.setAttribute("aria-expanded", String(open));
           panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+          return;
+        }
+
+        const share = e.target.closest(".js-share");
+        if (share) {
+          shareProduct(PRODUCTS_DATA.find((p) => p.id === share.getAttribute("data-id")));
           return;
         }
 
@@ -1789,8 +1726,9 @@
       try { savedTheme = localStorage.getItem("seen_theme") || "light"; } catch (e) {}
       applyTheme(savedTheme);
       initEvents();
-      renderLiveCatalog();
       renderUpcomingDrops();
+      route();
+      window.addEventListener("hashchange", route);
       initDiscountTimer();
     });
   </script>
