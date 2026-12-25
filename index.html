@@ -1027,6 +1027,7 @@
         <a href="#home" class="brand-logo" aria-label="SEEN Home">SEEN</a>
 
         <div class="header-right">
+          <button id="cashWallet" class="cash-wallet" type="button" aria-label="SEEN Cash wallet">👛 <b>₹0</b></button>
           <button id="btnHeaderTheme" class="icon-btn" type="button" aria-label="Toggle theme"></button>
         </div>
       </div>
@@ -1167,6 +1168,7 @@
         image: "assets/edition_05.jpg",
         fallbackImages: ["assets/edition_05.png", "assets/edition_05.webp", "assets/edition_05.jpeg"],
         buyUrl: "https://superprofile.bio/vp/M6Zg0UiF",
+        cashLinks: { 5: "https://superprofile.bio/vp/vXSmA7RX", 10: "https://superprofile.bio/vp/7PTRfEcT" },
         features: [
           { icon: "sliders", label: "Sound\nEffects" },
           { icon: "layers", label: "Reels &\nShorts" },
@@ -1197,6 +1199,7 @@
         image: "assets/edition_033.jpg",
         fallbackImages: ["assets/edition-03.png", "assets/edition-03.webp", "assets/edition-01.jpg"],
         buyUrl: "https://superprofile.bio/vp/MnCPKiIc",
+        cashLinks: { 5: "https://superprofile.bio/vp/uWeGuNBR", 10: "https://superprofile.bio/vp/U6YUNppo" },
         features: [
           { icon: "sliders", label: "Signature\nLook" },
           { icon: "hd4k", label: "4K Crisp\nClarity" },
@@ -1229,6 +1232,7 @@
         image: "assets/edition-01.jpg",
         fallbackImages: ["assets/android-cc.jpg"],
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc---android-",
+        cashLinks: { 5: "https://superprofile.bio/vp/5-bM_YLm", 10: "https://superprofile.bio/vp/WwuN6oWu", 25: "https://superprofile.bio/vp/bc2bU4e-" },
         features: [
           { icon: "sliders", label: "Cinematic\nColor" },
           { icon: "hd4k", label: "4K Crisp\nTexture" },
@@ -1261,6 +1265,7 @@
         image: "assets/edition-02.jpg",
         fallbackImages: ["assets/editon-02.jpg", "assets/edition-01.jpg"],
         buyUrl: "https://superprofile.bio/vp/4k-high-quality-cc--pc-",
+        cashLinks: { 5: "https://superprofile.bio/vp/GRw7YOUT", 10: "https://superprofile.bio/vp/uwVwp18f", 25: "https://superprofile.bio/vp/58OMjm3R", 150: "https://superprofile.bio/vp/DMWVMFAY" },
         features: [
           { icon: "sliders", label: "Pro Color\n& Texture" },
           { icon: "hd4k", label: "4K Ultra\nSharpness" },
@@ -1551,7 +1556,7 @@
     function route() {
       closeAll();
       const p = currentProduct();
-      if (p) renderProduct(p); else renderHome();
+      if (p) { renderProduct(p); cashOnProduct(p); } else renderHome();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -1696,7 +1701,7 @@
           const id = buy.getAttribute("data-id");
           const prod = PRODUCTS_DATA.find((p) => p.id === id);
           if (prod && prod.buyUrl) {
-            window.location.href = prod.buyUrl;
+            window.location.href = cashUrl(prod);
           }
           return;
         }
@@ -1730,6 +1735,157 @@
       route();
       window.addEventListener("hashchange", route);
       initDiscountTimer();
+    });
+  </script>
+
+  <style>
+    .cash-wallet{display:flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:99px;border:1px solid var(--green-pill-border);background:var(--green-pill-bg);color:var(--green-pill-ink);font:700 13px inherit;cursor:pointer;white-space:nowrap}
+    .cash-wallet.bump{animation:bump .6s}@keyframes bump{40%{transform:scale(1.3)}}
+    #cashModal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px;background:var(--overlay-bg)}
+    #cashModal.on{display:grid}
+    .cash-box{position:relative;width:min(100%,360px);max-height:100%;overflow:auto;padding:24px 20px;text-align:center;border-radius:24px;background:var(--surface-elevated);color:var(--ink);box-shadow:var(--shadow-lg)}
+    .cash-x{position:absolute;top:8px;right:12px;border:0;background:none;color:var(--ink-muted);font-size:26px;cursor:pointer}
+    .wheel-wrap{position:relative;width:260px;height:260px;margin:22px auto}
+    .wheel-wrap:before{content:"▼";position:absolute;top:-18px;left:50%;transform:translateX(-50%);z-index:2;font-size:28px;color:#f5b301}
+    .wheel{position:absolute;inset:0;border-radius:50%;border:7px solid #f5b301;background:conic-gradient(#3f3f46 0 72deg,#16a34a 0 144deg,#2563eb 0 216deg,#9333ea 0 288deg,#dc2626 0);transition:transform 7s cubic-bezier(.3,.1,.15,1)}
+    .wheel span{position:absolute;inset:0;padding-top:24px;color:#fff;font-weight:800;font-size:16px}
+    .cash-go{width:100%;height:50px;border:0;border-radius:99px;background:var(--price-green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+    .cash-go:disabled{opacity:.6}
+    .cash-note{margin:10px 0 0;font-size:12px;color:var(--ink-secondary)}
+    .money-fall{position:fixed;top:-40px;z-index:85;font-size:28px;pointer-events:none;animation:fall 2.4s ease-in forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+    .cash-apply{margin:0 0 12px;padding:12px;border:1px dashed var(--green-pill-border);border-radius:14px;background:var(--green-pill-bg);color:var(--green-pill-ink);font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .cash-apply button{border:0;border-radius:99px;padding:8px 14px;background:var(--price-green);color:#fff;font-weight:800;cursor:pointer}
+    .cash-coin{display:inline-block;font-style:normal;font-size:24px;margin-right:6px;animation:coin .6s linear infinite}
+    @keyframes coin{to{transform:rotate(360deg)}}
+    .price-pop{display:inline-block;animation:bump .6s}
+    @media (prefers-reduced-motion:reduce){.money-fall{display:none}}
+  </style>
+
+  <div id="cashModal" role="dialog" aria-modal="true" aria-label="Get Cash">
+    <div class="cash-box">
+      <button type="button" class="cash-x" aria-label="Close">×</button>
+      <h2 id="cashTitle">💸 Get Cash</h2>
+      <div class="wheel-wrap"><div class="wheel" id="wheel"></div></div>
+      <button type="button" class="cash-go" id="cashSpin">SPIN &amp; GET CASH</button>
+      <p class="cash-note" id="cashNote">One spin only. SEEN Cash is a discount you can use on this store.</p>
+    </div>
+  </div>
+
+  <script>
+    // weight = chance (total 100). min = product price must be above this.
+    const PRIZES = [
+      { amt: 0,   weight: 10, min: 0 },
+      { amt: 10,  weight: 35, min: 0 },
+      { amt: 5,   weight: 26, min: 0 },
+      { amt: 25,  weight: 27, min: 100 },
+      { amt: 150, weight: 2,  min: 250 }
+    ];
+    const CASH_KEY = "seen_cash";
+    let cash = null, applied = false; // cash === null means not spun yet
+    try { const v = localStorage.getItem(CASH_KEY); if (v !== null) cash = Number(v); } catch (e) {}
+
+    const ruleText = (a) => { const p = PRIZES.find((x) => x.amt === a); return p && p.min ? `Use on products above ₹${p.min}.` : "Use on any product."; };
+    const canUse = (p) => { const r = PRIZES.find((x) => x.amt === cash); return Boolean(cash && r && p.price > r.min && p.cashLinks && p.cashLinks[cash]); };
+    const cashUrl = (p) => applied && canUse(p) ? p.cashLinks[cash] : p.buyUrl;
+
+    function showWallet() {
+      $("cashWallet").querySelector("b").textContent = money(cash || 0);
+    }
+    function openCash() {
+      if (cash !== null) {
+        $("cashTitle").textContent = `👛 Your cash: ${money(cash)}`;
+        $("cashNote").textContent = cash ? ruleText(cash) : "No cash this time.";
+        document.querySelector(".wheel-wrap").hidden = true;
+        $("cashSpin").textContent = "Shop now";
+      }
+      $("cashModal").classList.add("on");
+    }
+    const closeCash = () => $("cashModal").classList.remove("on");
+
+    function spin() {
+      if (cash !== null) return closeCash();
+      $("cashSpin").disabled = true;
+      let r = Math.random() * 100;
+      const i = PRIZES.findIndex((p) => (r -= p.weight) < 0);
+      const won = PRIZES[i].amt;
+      // saved before the animation so a refresh cannot give a second spin
+      try { localStorage.setItem(CASH_KEY, String(won)); } catch (e) {}
+      $("wheel").style.transform = `rotate(${3600 - (i * 72 + 36) + (Math.random() * 44 - 22)}deg)`;
+      setTimeout(() => {
+        cash = won;
+        $("cashSpin").disabled = false;
+        $("cashSpin").textContent = won ? "Add to wallet & shop" : "Continue";
+        $("cashTitle").textContent = won ? `🎉 You won ${money(won)} cash!` : "😕 No cash this time";
+        $("cashNote").textContent = won ? `${ruleText(won)} It works as a discount.` : "You can still grab today's offers.";
+        if (!won) return;
+        for (let n = 0; n < 30; n++) {
+          const m = document.createElement("span");
+          m.className = "money-fall";
+          m.textContent = n % 2 ? "💵" : "🪙";
+          m.style.left = Math.random() * 95 + "vw";
+          m.style.animationDelay = Math.random() + "s";
+          document.body.appendChild(m);
+          setTimeout(() => m.remove(), 3600);
+        }
+        showWallet();
+        $("cashWallet").classList.add("bump");
+        const p = currentProduct();
+        if (p) cashOnProduct(p);
+      }, 7100);
+    }
+
+    function cashOnProduct(p) {
+      const old = document.querySelector(".cash-apply");
+      if (old) old.remove();
+      applied = false;
+      if (!cash) return;
+      const box = document.querySelector(".offer-box");
+      const rule = PRIZES.find((x) => x.amt === cash);
+      const el = document.createElement("div");
+      el.className = "cash-apply";
+      if (canUse(p)) {
+        el.innerHTML = `<span>👛 ${money(cash)} cash available</span><button type="button">Apply</button>`;
+        el.querySelector("button").onclick = () => {
+          const buy = document.querySelector(".js-buy-now");
+          const price = box.querySelector(".price-now");
+          buy.disabled = true;
+          el.innerHTML = `<span><i class="cash-coin">🪙</i> Adding your cash…</span>`;
+          setTimeout(() => {
+            let now = p.price;
+            const timer = setInterval(() => {
+              price.textContent = money(--now);
+              if (now > p.price - cash) return;
+              clearInterval(timer);
+              if (!el.isConnected) return; // user left this product
+              applied = true;
+              buy.disabled = false;
+              box.querySelector(".price-mrp").textContent = money(p.price);
+              const pill = box.querySelector(".save-pill");
+              if (pill) pill.textContent = `${money(cash)} CASH OFF`;
+              price.classList.add("price-pop");
+              el.innerHTML = `<span>${money(cash)} cash applied. You pay ${money(p.price - cash)}.</span>`;
+            }, 1500 / cash);
+          }, 2000);
+        };
+      } else {
+        el.innerHTML = `<span>👛 ${p.price > rule.min ? "Cash is not available on this product yet." : ruleText(cash)}</span>`;
+      }
+      box.after(el);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      PRIZES.forEach((p, i) => {
+        const l = document.createElement("span");
+        l.textContent = p.amt ? money(p.amt) : "No cash";
+        l.style.transform = `rotate(${i * 72 + 36}deg)`;
+        $("wheel").appendChild(l);
+      });
+      showWallet();
+      $("cashSpin").onclick = spin;
+      $("cashWallet").onclick = openCash;
+      document.querySelector(".cash-x").onclick = closeCash;
+      if (cash === null) setTimeout(openCash, 800);
     });
   </script>
 </body>
